@@ -7,7 +7,6 @@ import YauheniImage from './images/jenia.jpg'
 import MaksimImage from './images/maksim.jpg'
 import VitalyImage from './images/vitalik.jpg'
 import RomanImage from './images/roman.png'
-import AnastasiiaImage from './images/anastasiia.png'
 
 
 export default definePageConfig({
@@ -86,21 +85,6 @@ export default definePageConfig({
             {
               name: 'fa fa-github',
               url: 'https://github.com/Roman4437',
-            },
-          ],
-        },
-        {
-          name: 'Anastasiia Zvenigorodskaia',
-          jobTitle: 'Marketing Strategy - Vuestic',
-          image: AnastasiiaImage,
-          socialNetworks: [
-            {
-              name: 'fa fa-github',
-              url: 'https://github.com/zvenigorodskaia',
-            },
-            {
-              name: 'fa fa-linkedin',
-              url: 'https://www.linkedin.com/in/zvenigorodskaia/',
             },
           ],
         },
