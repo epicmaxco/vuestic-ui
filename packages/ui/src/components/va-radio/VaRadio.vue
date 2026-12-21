@@ -244,6 +244,7 @@ const roleComputed = computed(() => props.options?.length > 0 ? 'radiogroup' : '
 .va-radio {
   display: flex;
   width: max-content;
+  max-width: 100%;
   flex-direction: v-bind(flexDirection);
   gap: var(--va-radio-gap);
 
@@ -369,7 +370,8 @@ const roleComputed = computed(() => props.options?.length > 0 ? 'radiogroup' : '
     display: var(--va-radio-text-display);
     margin-left: var(--va-radio-text-margin-left);
     margin-right: var(--va-radio-text-margin-right);
-    white-space: nowrap;
+    white-space: normal;
+  min-width: 0;
 
     .va-radio--disabled & {
       @include resources.va-disabled;
