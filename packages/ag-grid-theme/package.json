@@ -8,8 +8,7 @@
   "type": "module",
   "scripts": {
     "build": "tsx ./build.ts",
-    "prepack": "npm run build",
-    "play": "cd playground && npm run dev"
+    "prepack": "npm run build"
   },
   "dependencies": {
     "@ag-grid-community/client-side-row-model": "^32.3.9",

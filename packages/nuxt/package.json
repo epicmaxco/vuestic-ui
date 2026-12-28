@@ -27,15 +27,15 @@
     "prepack": "nuxt-module-build build"
   },
   "dependencies": {
-    "@nuxt/kit": "^4.3.0",
-    "nuxt": "^4.3.0",
+    "@nuxt/kit": "^4.7.1",
+    "nuxt": "^4.7.1",
     "pathe": "^2.0.3",
     "vuestic-ui": "~1.10.0"
   },
   "devDependencies": {
     "@nuxt/module-builder": "^1.0.2",
-    "@nuxt/schema": "^4.3.0",
-    "@nuxt/vite-builder": "^4.3.0",
+    "@nuxt/schema": "^4.7.1",
+    "@nuxt/vite-builder": "^4.7.1",
     "@nuxtjs/eslint-config-typescript": "^12.1.0",
     "eslint": "^8.53.0"
   }

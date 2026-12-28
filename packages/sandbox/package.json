@@ -31,7 +31,7 @@
     "@vitejs/plugin-vue": "^6.0.4",
     "@vue/test-utils": "^2.4.6",
     "lodash": "^4.17.21",
-    "nuxt": "^4.3.0",
+    "nuxt": "^4.7.1",
     "rollup-plugin-analyzer": "^4.0.0",
     "sass": "^1.97.3",
     "serve": "^14.2.5",

@@ -547,7 +547,7 @@ body.va-modal-open {
 
   &--mobile-fullscreen {
     .va-modal__dialog {
-      @media all and (map.get(resources.$grid-breakpoints, sm)) {
+      @media all and (max-width: map.get(resources.$grid-breakpoints, sm)) {
         margin: 0 !important;
         min-width: 100vw !important;
         min-height: 100vh !important;

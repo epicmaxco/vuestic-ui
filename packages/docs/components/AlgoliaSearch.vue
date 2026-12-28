@@ -69,7 +69,7 @@ onMounted(() => {
 </script>
 
 <style lang="scss">
-@use '@docsearch/css';
+@use '@docsearch/css/dist/style';
 @use '@/assets/smart-grid.scss' as *;
 
 :root {

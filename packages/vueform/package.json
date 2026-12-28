@@ -14,7 +14,7 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@vueform/vueform": "^1.13.8"
+    "@vueform/vueform": "^1.13.13"
   },
   "peerDependencies": {
     "vue": "^3.0.4",
