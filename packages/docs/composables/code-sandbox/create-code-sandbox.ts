@@ -1,4 +1,4 @@
-import { getParameters } from 'codesandbox/lib/api/define'
+import { getParameters } from './get-parameters'
 import { defaultExample, tsconfig, tsconfigNode, viteConfig, viteEnv } from "./templates";
 import { CodeSandboxConfig } from "./types";
 import { getCodeSandboxHtml, getCodeSandboxMain, packageJson } from "./generators";
