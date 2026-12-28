@@ -4,11 +4,11 @@
   Vue.js 3.0 UI Library
   <br>
   Developed by <a href="https://epicmax.co">Epicmax</a>. Designed by
-  <a href="https://xxsavitski.com/">Vasili Savitski</a>.
+  <a href="https://twitter.com/xxsavitski">Vasili Savitski</a>.
   <br>
   <p align="center"><img src="https://img.shields.io/npm/v/vuestic-ui?label=vuestic-ui"></p>
-  <a href="https://app.circleci.com/pipelines/github/epicmaxco/vuestic-ui">
-    <img src="https://img.shields.io/circleci/build/github/epicmaxco/vuestic-ui/develop" alt="CI badge">
+  <a href="https://github.com/epicmaxco/vuestic-ui/actions/workflows/checks.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/epicmaxco/vuestic-ui/checks.yml?branch=develop&label=checks" alt="Checks">
   </a>
   <a href="https://github.com/epicmaxco/vuestic-ui/blob/develop/LICENSE.MD">
     <img src="https://img.shields.io/npm/l/vuestic-ui.svg" alt="License">
@@ -27,14 +27,14 @@
 
 > Vuestic UI is forever free and open to contributions. See our
 <a href="https://github.com/epicmaxco/vuestic-ui/issues">issues</a>,
-<a href="https://vuestic.dev/en/contribution/guide">contributing guide</a> and join discussions on our
+<a href="https://ui.vuestic.dev/contribution/guide/">contributing guide</a> and join discussions on our
 <a href="https://discord.gg/u7fQdqQt8c">Discord</a> to help us improve Vuestic UI experience.
 
 ## Why use Vuestic UI?
 
 - Vue.js 3.0 compatible
 - MIT license
-- Feature-rich: more than 52 customizable components
+- Feature-rich: more than 70 customizable components
 - Two built-in color scheme presets
 - Powerful configurations:
     - Local - configure components in-depth
@@ -60,7 +60,7 @@ Thanks for all your wonderful PRs, issues and ideas.
 </a>
 <br>
 You’re always welcome to join: check out
-our <a href="https://vuestic.dev/en/contribution/guide">
+our <a href="https://ui.vuestic.dev/contribution/guide/">
 contribution guides</a>
 , [open issues](https://github.com/epicmaxco/vuestic-ui/issues)
 and [discord server](https://discord.gg/u7fQdqQt8c)
