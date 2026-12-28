@@ -5,7 +5,7 @@ Vuestic UI styles for AG Grid Vue 3.
 ## Documentation
 
 Information about styles and examples are available
-on [vuestic.dev](https://vuestic.dev/en/extensions/ag-grid)
+on [vuestic.dev](https://ui.vuestic.dev/extensions/ag-grid/)
 
 For more information about AG Grid for Vue 3, visit [ag-grid.com](https://www.ag-grid.com/vue-data-grid/getting-started/)
 

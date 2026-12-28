@@ -1,3 +1,3 @@
 # Vue.js Contributing Guide
 
-Check contribution docs [here](https://vuestic.dev/en/contribution/guide).
+Check contribution docs [here](https://ui.vuestic.dev/contribution/guide/).

@@ -12,7 +12,7 @@ Run the following command to add the module to your project:
 npx nuxi module add vuestic
 ```
 
-Visit [installation docs](https://vuestic.dev/en/getting-started/nuxt) for detailed guide.
+Visit [installation docs](https://ui.vuestic.dev/getting-started/nuxt/) for detailed guide.
 
 ## Development
 - Run `npm install` inside this pacakge
