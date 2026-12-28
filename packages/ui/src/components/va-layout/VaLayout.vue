@@ -56,6 +56,13 @@ const emit = defineEmits([
 
 const { paddings } = useLayout(props)
 
+const scrollMargins = computed(() => ({
+  top: `${paddings.value.top}px`,
+  bottom: `${paddings.value.bottom}px`,
+  left: `${paddings.value.left}px`,
+  right: `${paddings.value.right}px`,
+}))
+
 const doDisableScroll = computed(() => {
   return !props.allowBodyScrollOnOverlay && areaNames.some((area) => props[area]?.overlay)
 })
@@ -127,10 +134,10 @@ const horizontalTemplate = computed(() => {
 
       // When scroll anchor is present in content, there might be overflow, so we add scroll margins
       [id] {
-        scroll-margin-top: calc(v-bind("paddings.top + 'px'") + var(--va-layout-scroll-padding));
-        scroll-margin-bottom: calc(v-bind("paddings.bottom + 'px'") + var(--va-layout-scroll-padding));
-        scroll-margin-left: calc(v-bind("paddings.left + 'px'") + var(--va-layout-scroll-padding));
-        scroll-margin-right: calc(v-bind("paddings.right + 'px'") + var(--va-layout-scroll-padding));
+        scroll-margin-top: calc(v-bind("scrollMargins.top") + var(--va-layout-scroll-padding));
+        scroll-margin-bottom: calc(v-bind("scrollMargins.bottom") + var(--va-layout-scroll-padding));
+        scroll-margin-left: calc(v-bind("scrollMargins.left") + var(--va-layout-scroll-padding));
+        scroll-margin-right: calc(v-bind("scrollMargins.right") + var(--va-layout-scroll-padding));
       }
     }
   }
