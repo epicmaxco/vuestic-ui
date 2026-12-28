@@ -631,7 +631,7 @@
         class="mb-6"
         label="Max number is 10"
         @input="
-          (e) => (e.target.value = numProxy)
+          (e: any) => (e.target.value = numProxy)
         "
       />
     </VbCard>
