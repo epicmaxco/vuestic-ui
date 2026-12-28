@@ -274,7 +274,6 @@ const props = defineProps({
   ...usePaginatedRowsProps,
   ...createRowsProps<Item>(),
   ...useSelectableProps,
-  ...pick(VaDataTableThRowProps, ['ariaSelectAllRowsLabel', 'ariaSortColumnByLabel']),
   hoverable: { type: Boolean, default: false },
   clickable: { type: Boolean, default: false },
   loading: { type: Boolean, default: false },
@@ -290,6 +289,8 @@ const props = defineProps({
   gridColumns: { type: [Number, String], default: 0 },
   wrapperSize: { type: [Number, String] as PropType<number | string | 'auto'>, default: 'auto' },
 
+  ariaSelectAllRowsLabel: useTranslationProp('$t:selectAllRows'),
+  ariaSortColumnByLabel: useTranslationProp('$t:sortColumnBy'),
   ariaSelectRowLabel: useTranslationProp('$t:selectRowByIndex'),
 
   delay: { type: [Number, String], default: 0 },

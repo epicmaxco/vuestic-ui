@@ -114,6 +114,6 @@ export type DataTableFilterMethod = (source: any, cell: DataTableCell) => boolea
 
 export type DataTableSelectMode = 'single' | 'multiple'
 
-export type DataTableRowBind = Record<string, string> | ((item: DataTableItem, index: number) => Record<string, string>)
+export type DataTableRowBind = Record<string, string> | ((item: DataTableItem, index: number) => Record<string, string> | undefined)
 
-export type DataTableCellBind = Record<string, string> | ((cell: any, row: DataTableItem, column: DataTableColumnInternal, index: number) => Record<string, string>)
+export type DataTableCellBind = Record<string, string> | ((cell: any, row: DataTableItem, column: DataTableColumnInternal, index: number) => Record<string, string> | undefined)

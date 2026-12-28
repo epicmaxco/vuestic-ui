@@ -1,0 +1,42 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Tests
+            run: yarn test:unit --run
+          - name: Lint
+            run: yarn lint
+          - name: Types
+            run: yarn workspace vuestic-ui typecheck
+          - name: Build
+            run: yarn build
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      # Yarn's version comes from "packageManager" in package.json
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: ${{ matrix.run }}

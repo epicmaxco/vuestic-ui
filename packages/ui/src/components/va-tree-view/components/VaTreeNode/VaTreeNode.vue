@@ -68,7 +68,7 @@
         :node="childNode"
       >
         <template v-for="(_, name) in $slots" :key="name" v-slot:[name]="scope">
-          <slot :name="name as 'content' | 'icon' | 'icon-toggle' | 'checkbox'" v-bind="scope" />
+          <slot :name="name as TreeNodeSlotName" v-bind="scope" />
         </template>
       </va-tree-node>
     </div>
@@ -85,6 +85,9 @@ import { TreeViewKey, TreeNode } from '../../types'
 import { strictInject } from '../../../../utils/strict-inject'
 
 const INJECTION_ERROR_MESSAGE = 'The VaTreeNode component should be used in the context of VaTreeView component'
+
+type TreeNodeSlotName = 'content' | 'icon' | 'icon-toggle' | 'checkbox'
+type TreeNodeSlots = Record<TreeNodeSlotName, (node: TreeNode) => any>
 </script>
 
 <script lang="ts" setup>
@@ -93,12 +96,7 @@ defineOptions({
   name: 'VaTreeNode',
 })
 
-defineSlots<{
-  content: (node: TreeNode) => any,
-  icon: (node: TreeNode) => any,
-  'icon-toggle': (node: TreeNode) => any,
-  checkbox: (node: TreeNode) => any,
-}>()
+defineSlots<TreeNodeSlots>()
 
 const props = defineProps({
   node: {

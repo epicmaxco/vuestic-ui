@@ -29,6 +29,7 @@ export default defineNuxtModule({
         lib: {
           entry: resolve(__dirname, '../../../ui/src/main.ts'),
           fileName: () => 'main.js',
+          cssFileName: 'style',
           formats: ['es'],
         },
         sourcemap: false,
