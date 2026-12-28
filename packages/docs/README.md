@@ -40,4 +40,4 @@ We use nuxt-img to load images from `~/assets/images`. Example:
 <nuxt-img src="/landing/image-open-source.png" height="500px" width="500px" />
 ```
 
-Prefer to set image sizes and [optimize](tinypng.com/) it.
+Prefer to set image sizes and [optimize](https://tinypng.com/) them.
