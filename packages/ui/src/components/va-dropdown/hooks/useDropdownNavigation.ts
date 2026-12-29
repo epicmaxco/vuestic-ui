@@ -1,4 +1,4 @@
-import { Ref, computed } from 'vue'
+import { Ref, computed, onScopeDispose } from 'vue'
 import { useDebounceFn, useEvent, useNumericProp } from '../../../composables'
 
 const isTyping = (e: Event) => {
@@ -47,15 +47,26 @@ export const useNavigation = (
     return [normalizeTriggerName(props.trigger)]
   })
 
-  // Keyboard
-  useEvent('keydown', (e) => {
-    if (props.disabled) { return }
+  // Reopen at the new cursor position unless the menu was dismissed in the meantime.
+  const reopen = useDebounceFn(() => {
+    if (!props.disabled) { isOpen.value = true }
+  }, 16)
+  onScopeDispose(reopen.cancel)
 
-    if (e.key === 'Escape' && isOpen.value) {
+  // Keyboard
+  const onEscape = (e: KeyboardEvent) => {
+    if (props.disabled || e.key !== 'Escape') { return }
+    reopen.cancel()
+    if (isOpen.value) {
       isOpen.value = false
       e.preventDefault()
     }
+  }
 
+  useEvent('keydown', (e) => {
+    if (props.disabled) { return }
+
+    onEscape(e)
     if (isTyping(e)) { return }
 
     if (normalizedTriggers.value.includes(normalizeTriggerName(e.key))) {
@@ -64,33 +75,29 @@ export const useNavigation = (
     }
   }, anchorRef)
 
-  useEvent('keydown', (e) => {
-    if (props.disabled) { return }
-
-    if (e.key === 'Escape' && isOpen.value) {
-      isOpen.value = false
-      e.preventDefault()
-    }
-  }, contentRef)
+  useEvent('keydown', onEscape, contentRef)
 
   // Click
   useEvent(['click', 'contextmenu', 'dblclick'], (e) => {
     if (props.disabled) { return }
 
-    if (!normalizedTriggers.value.includes('typing') && isTyping(e)) { return }
+    const triggers = normalizedTriggers.value
+    if (!triggers.includes('typing') && isTyping(e)) { return }
 
-    if (normalizedTriggers.value.includes(normalizeTriggerName(e.type))) {
+    // A primary click can dismiss a context menu without being an opening trigger.
+    if (e.type === 'click' && triggers.includes('contextmenu') && !triggers.includes('click') && props.closeOnAnchorClick) {
+      reopen.cancel()
+      if (isOpen.value) { isOpen.value = false }
+      return
+    }
+
+    if (triggers.includes(normalizeTriggerName(e.type))) {
       e.preventDefault()
 
       if (isOpen.value && props.closeOnAnchorClick) {
         isOpen.value = false
 
-        if (props.cursor) {
-          // When cursor we need to re-open the dropdown, similar to context menu
-          setTimeout(() => {
-            isOpen.value = true
-          }, 16)
-        }
+        if (props.cursor) { reopen() }
       } else {
         isOpen.value = true
       }
@@ -99,6 +106,7 @@ export const useNavigation = (
 
   useEvent(['click', 'contextmenu', 'dblclick'], (e) => {
     if (props.closeOnContentClick) {
+      reopen.cancel()
       isOpen.value = false
     }
   }, contentRef)
