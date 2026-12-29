@@ -15,10 +15,9 @@ npx nuxi module add vuestic
 Visit [installation docs](https://ui.vuestic.dev/getting-started/nuxt/) for detailed guide.
 
 ## Development
-- Run `npm install` inside this pacakge
-- Build with `npm run prepack`
-- Run `npm run dev:prepare` to generate type stubs.
-- Use `npm run dev` to start [playground](./playground) in development mode.
+- Run `yarn install` in the root of the repo
+- Build the module with `yarn build:nuxt`
+- Try it in the [sandbox](../sandbox) project
 
 ## Publishing
 - Update version in `package.json`

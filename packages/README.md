@@ -12,7 +12,7 @@
 | `formkit` | FormKit integration, `@vuestic/formkit` |
 | `vueform` | Vueform integration, `@vuestic/vueform` |
 | `vue-cli-plugin` | Plugin for [Vue CLI](https://cli.vuejs.org/) |
-| `sandbox` | Test projects for Vite, Vue CLI and Nuxt |
+| `sandbox` | Test project for Vite, Nuxt and web components |
 | `bundlers-tests` | Bundler tests in Docker |
 | `deploy` | Release script |
 | `github-utilities` | Helper scripts for GitHub |
