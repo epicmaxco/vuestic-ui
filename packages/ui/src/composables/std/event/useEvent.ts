@@ -47,18 +47,15 @@ export const useEvent = <N extends UseEventEventName, E extends Event>(
     : window
   const capture = typeof target === 'boolean' ? target : false
 
-  watch(source, (newValue, oldValue) => {
-    const newEl = newValue
-    const oldEl = oldValue
+  watch(source, (el, _, onCleanup) => {
+    if (!el) { return }
 
-    if (Array.isArray(event)) {
-      event.forEach((e) => {
-        addEventListener(newEl, e, listener as any, options ?? capture)
-        removeEventListener(oldEl, e, listener as any, options ?? capture)
-      })
-    } else {
-      addEventListener(newEl, event, listener as any, options ?? capture)
-      removeEventListener(oldEl, event, listener as any, options ?? capture)
-    }
+    const names = typeof event === 'string' ? [event] : [...event]
+    names.forEach((name) => addEventListener(el, name, listener as any, options ?? capture))
+
+    // Vue runs this before switching targets and when the owning scope stops.
+    onCleanup(() => {
+      names.forEach((name) => removeEventListener(el, name, listener as any, options ?? capture))
+    })
   }, { immediate: true })
 }
