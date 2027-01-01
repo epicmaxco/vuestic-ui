@@ -132,6 +132,11 @@
       }
     },
     "./web-components": "./dist/web-components/main.js",
+    "./validation-rules": {
+      "types": "./dist/types/validation-rules/index.d.ts",
+      "import": "./dist/validation-rules/index.mjs",
+      "require": "./dist/validation-rules/index.cjs"
+    },
     "./iife": "./dist/iife/main.js",
     "./types": "./dist/types/main.d.ts",
     "./styles/*": "./dist/styles/*",
@@ -141,6 +146,9 @@
     "*": {
       "web-components": [
         "dist/types/main.d.ts"
+      ],
+      "validation-rules": [
+        "dist/types/validation-rules/index.d.ts"
       ]
     }
   }

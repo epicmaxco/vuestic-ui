@@ -31,6 +31,14 @@ export default definePageConfig({
     }),
     block.alert('info', 'If `action` attribute is not provided, the `submit` event will prevent default automatically. If you want submit method to be applied to current page (native form behavior) provide `action=""`.'),
 
+    block.subtitle("Validation rules"),
+    block.paragraph("Common rules can be imported from `vuestic-ui/validation-rules`: `required`, `min`, `max`, `minLength`, `maxLength`, `pattern` and `email`. Pass the error message as the last argument if you want to change it."),
+    block.code(`
+import { required, maxLength } from 'vuestic-ui/validation-rules'
+
+const rules = [required(), maxLength(6, 'Too long')]
+    `, "js"),
+
     block.subtitle("API"),
     block.api("VaForm", apiDescription, apiOptions),
   ],

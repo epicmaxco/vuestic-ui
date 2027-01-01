@@ -13,6 +13,7 @@ defineVuesticBuild(async () => {
     $('vite build --config ./build/configs/vite.es.ts', { successMessage: 'esm built' }),
     $('vite build --config ./build/configs/vite.mjs.ts', { successMessage: 'esm-node built' }),
     $('vite build --config ./build/configs/vite.web-components.ts', { successMessage: 'wc built' }),
+    $('vite build --config ./build/configs/vite.validation-rules.ts', { successMessage: 'validation rules built' }),
   ])
 
   await $('vite build --config ./build/configs/vite.styles-essential.ts', { successMessage: 'essential styles built' })
