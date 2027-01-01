@@ -48,6 +48,13 @@
       @remove="removeFile"
       @removeSingle="removeSingleFile"
     />
+    <va-message-list-wrapper
+      :error="computedError"
+      :error-messages="computedErrorMessages"
+      :error-count="errorCount"
+      :success="success"
+      :messages="messages"
+    />
     <va-modal
       v-model="modal"
       hide-default-actions
@@ -59,12 +66,16 @@
 <script lang="ts">
 import { computed, onMounted, ref, toRef, shallowRef, provide, PropType, ComputedRef } from 'vue'
 
-import { useColors, useComponentPresetProp, useBem, useTranslation, useTranslationProp, useNumericProp, makeNumericProp, ColorName } from '../../composables'
+import {
+  useColors, useComponentPresetProp, useBem, useTranslation, useTranslationProp, useNumericProp, makeNumericProp, ColorName,
+  useValidation, useValidationProps, useValidationEmits,
+} from '../../composables'
 
 import { VaFileUploadKey, VaFile } from './types'
 import { StringWithAutocomplete } from '../../utils/types/prop-type'
 import { VaButton, VaModal } from '../index'
 import { VaFileUploadList } from './VaFileUploadList'
+import { VaMessageListWrapper } from '../va-message-list'
 import { extractComponentProps, filterComponentProps } from '../../utils/component-options'
 
 const VaFileUploadListProps = extractComponentProps(VaFileUploadList)
@@ -79,6 +90,7 @@ defineOptions({
 const props = defineProps({
   ...useComponentPresetProp,
   ...VaFileUploadListProps,
+  ...useValidationProps,
   fileTypes: { type: String, default: '' },
   dropzone: { type: Boolean, default: false },
   hideFileList: { type: Boolean, default: false },
@@ -102,7 +114,7 @@ const props = defineProps({
   },
 })
 
-const emit = defineEmits(['update:modelValue', 'file-removed', 'file-added'])
+const emit = defineEmits(['update:modelValue', 'file-removed', 'file-added', ...useValidationEmits])
 
 const fileInputRef = shallowRef<HTMLInputElement>()
 
@@ -123,15 +135,14 @@ const computedClasses = useBem('va-file-upload', () => ({
   disabled: props.disabled,
 }))
 
+const valueComputed = computed<VaFile | VaFile[] | undefined>({
+  get () { return props.modelValue },
+  set (value) { emit('update:modelValue', value) },
+})
+
 const files = computed<VaFile[]>({
   get () { return Array.isArray(props.modelValue) ? props.modelValue : [props.modelValue] },
-  set (files) {
-    if (props.type === 'single') {
-      emit('update:modelValue', files[0])
-    } else {
-      emit('update:modelValue', files)
-    }
-  },
+  set (files) { valueComputed.value = props.type === 'single' ? files[0] : files },
 })
 
 const filterInvalidFiles = (files: VaFile[]) => files.filter((file) => {
@@ -196,6 +207,27 @@ const callFileDialogue = () => {
     fileInputRef.value.click()
   }
 }
+
+const focus = () => {
+  fileInputRef.value?.focus()
+}
+
+const reset = () => withoutValidation(() => {
+  files.value = []
+  resetValidation()
+})
+
+const {
+  computedError,
+  computedErrorMessages,
+  withoutValidation,
+  resetValidation,
+} = useValidation(props, emit, { reset, focus, value: valueComputed })
+
+defineExpose({
+  focus,
+  reset,
+})
 
 onMounted(() => {
   if (Array.isArray(files.value)) {
@@ -281,6 +313,11 @@ const fileUploadListProps = filterComponentProps(VaFileUploadListProps)
     .va-file-upload-list {
       padding: var(--va-file-upload-dropzone-list-padding);
       margin-top: 0;
+    }
+
+    .va-message-list {
+      margin-top: 0;
+      padding: var(--va-file-upload-dropzone-messages-padding);
     }
   }
 
