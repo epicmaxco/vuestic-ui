@@ -20,6 +20,10 @@ export default definePageConfig({
       title: "Specify file types",
       description: "Add `file-types` prop with allowed extensions to add file types validation"
     }),
+    block.example("Rules", {
+      title: "Validation",
+      description: "Use the `rules` prop to validate added files. Rules receive the same value as `v-model`: an array of files, or one file when `type` is `single`."
+    }),
     block.example("Gallery", {
       title: "As gallery",
       description: "With `type === gallery` prop you can show user picture preview of uploaded files"
